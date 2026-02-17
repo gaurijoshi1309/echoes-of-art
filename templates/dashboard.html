@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+{% block title %}Artist Dashboard | Echoes Of Art{% endblock %}
+
+{% block content %}
+<div class="section-padding">
+    <!-- Welcome Header -->
+    <div class="row align-items-center mb-5 fade-in-up">
+        <div class="col-md-8">
+            <h1 class="font-display gradient-text display-5 mb-2">
+                Welcome back, {{ session['artist_name'] }}!
+            </h1>
+            <p class="lead text-muted">Manage your artworks and track your success</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <a href="/upload_art" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus me-2"></i>Upload New Art
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-5 fade-in-up">
+        <div class="col-md-4 mb-4">
+            <div class="card glass-effect border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-palette fa-3x text-primary"></i>
+                    </div>
+                    <h3 class="font-display gradient-text">{{ stats.total_artworks }}</h3>
+                    <p class="text-muted mb-0">Total Artworks</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card glass-effect border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-shopping-cart fa-3x text-success"></i>
+                    </div>
+                    <h3 class="font-display text-success">{{ stats.total_sales }}</h3>
+                    <p class="text-muted mb-0">Total Sales</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card glass-effect border-0 h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-dollar-sign fa-3x text-warning"></i>
+                    </div>
+                    <h3 class="font-display text-warning">${{ "%.2f"|format(stats.total_revenue) }}</h3>
+                    <p class="text-muted mb-0">Total Revenue</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-5 fade-in-up">
+        <div class="col-12">
+            <div class="card glass-effect border-0">
+                <div class="card-body">
+                    <h5 class="card-title font-display mb-3">
+                        <i class="fas fa-bolt me-2"></i>Quick Actions
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <a href="/upload_art" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-upload me-2"></i>Upload Art
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/profile" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-user-edit me-2"></i>Edit Profile
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/gallery" class="btn btn-outline-info w-100">
+                                <i class="fas fa-eye me-2"></i>View Gallery
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-outline-success w-100" onclick="shareProfile()">
+                                <i class="fas fa-share me-2"></i>Share Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Artworks -->
+    <div class="fade-in-up">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="font-display gradient-text">
+                <i class="fas fa-images me-2"></i>My Artworks
+            </h3>
+            <div class="btn-group" role="group">
+                <input type="radio" class="btn-check" name="viewMode" id="gridView" autocomplete="off" checked>
+                <label class="btn btn-outline-primary" for="gridView">
+                    <i class="fas fa-th"></i>
+                </label>
+                <input type="radio" class="btn-check" name="viewMode" id="listView" autocomplete="off">
+                <label class="btn btn-outline-primary" for="listView">
+                    <i class="fas fa-list"></i>
+                </label>
+            </div>
+        </div>
+
+        {% if arts %}
+        <div id="artworksGrid" class="row g-4">
+            {% for art in arts %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card art-card h-100">
+                    <div class="position-relative overflow-hidden">
+                        <img src="{{ url_for('static', filename='uploads/' + art[5]) }}" class="card-img-top"
+                            alt="{{ art[2] }}" style="height: 250px; object-fit: cover;">
+
+                        <!-- Status Badge -->
+                        <div class="position-absolute top-0 start-0 m-3">
+                            {% if art[9] %} <!-- is_available -->
+                            <span class="badge bg-success">Available</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Sold</span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Sales Badge -->
+                        {% if art[13] > 0 %} <!-- purchase_count -->
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="badge bg-warning text-dark">
+                                <i class="fas fa-shopping-cart me-1"></i>{{ art[13] }} sold
+                            </span>
+                        </div>
+                        {% endif %}
+
+                        <!-- Action Overlay -->
+                        <div class="position-absolute bottom-0 start-0 end-0 p-3 bg-gradient-dark">
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-light flex-fill" onclick="editArt({{ art[0] }})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-light flex-fill" onclick="viewArt({{ art[0] }})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger flex-fill"
+                                    onclick="deleteArt({{ art[0] }}, {{ art[2]|tojson }})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title font-display">{{ art[2] }}</h5>
+                        <p class="card-text text-muted small">
+                            {{ art[3][:80] }}{% if art[3]|length > 80 %}...{% endif %}
+                        </p>
+
+                        <div class="row text-center mb-3">
+                            {% if art[6] %} <!-- category -->
+                            <div class="col-4">
+                                <small class="text-muted d-block">Category</small>
+                                <small class="fw-bold">{{ art[6] }}</small>
+                            </div>
+                            {% endif %}
+                            {% if art[7] %} <!-- medium -->
+                            <div class="col-4">
+                                <small class="text-muted d-block">Medium</small>
+                                <small class="fw-bold">{{ art[7] }}</small>
+                            </div>
+                            {% endif %}
+                            <div class="col-4">
+                                <small class="text-muted d-block">Price</small>
+                                <small class="fw-bold text-primary">${{ "%.2f"|format(art[4]) }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <div class="fade-in-up">
+                <i class="fas fa-palette fa-4x text-muted mb-4"></i>
+                <h3 class="text-muted">No artworks yet</h3>
+                <p class="text-muted mb-4">Start building your portfolio by uploading your first artwork.</p>
+                <a href="/upload_art" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus me-2"></i>Upload Your First Artwork
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>Confirm Deletion
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete "<span id="artworkTitle"></span>"?</p>
+                <p class="text-muted small">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-2"></i>Delete Artwork
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .art-card {
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .art-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .bg-gradient-dark {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    }
+
+    .glass-effect {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-check:checked+.btn-outline-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+    }
+</style>
+
+<script>
+    function deleteArt(artId, artTitle) {
+        document.getElementById('artworkTitle').textContent = artTitle;
+        document.getElementById('deleteForm').action = `/delete_art/${artId}`;
+        new bootstrap.Modal(document.getElementById('deleteModal')).show();
+    }
+
+    function editArt(artId) {
+        // Placeholder for edit functionality
+        alert('Edit functionality coming soon!');
+    }
+
+    function viewArt(artId) {
+        // Placeholder for view functionality
+        alert('View functionality coming soon!');
+    }
+
+    function shareProfile() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Check out my art portfolio',
+                text: 'View my latest artworks on Echoes Of Art',
+                url: window.location.origin + '/gallery'
+            });
+        } else {
+            // Fallback for browsers that don't support Web Share API
+            const url = window.location.origin + '/gallery';
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Profile link copied to clipboard!');
+            });
+        }
+    }
+
+    // View mode toggle (placeholder for future implementation)
+    document.querySelectorAll('input[name="viewMode"]').forEach(radio => {
+        radio.addEventListener('change', function () {
+            if (this.id === 'listView') {
+                // Switch to list view (implement later)
+                console.log('List view selected');
+            } else {
+                // Switch to grid view (default)
+                console.log('Grid view selected');
+            }
+        });
+    });
+</script>
+{% endblock %}

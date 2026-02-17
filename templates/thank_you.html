@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Thank You for Your Purchase!{% endblock %}
+
+{% block content %}
+<h1>Thank You for Your Purchase!</h1>
+<p>You have successfully bought <strong>{{ art[0] }}</strong> for ${{ art[1] }}.</p>
+<p>We will process your order and contact you soon!</p>
+{% endblock %}

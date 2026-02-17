@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% block title %}Upload Artwork | Echoes Of Art{% endblock %}
+
+{% block content %}
+<div class="section-padding">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card glass-effect border-0 shadow-lg fade-in-up">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fas fa-upload fa-3x gradient-text"></i>
+                        </div>
+                        <h2 class="font-display gradient-text mb-2">Upload Your Artwork</h2>
+                        <p class="text-muted">Share your creativity with the world</p>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        <!-- Image Upload Section -->
+                        <div class="mb-5">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-image me-2"></i>Artwork Image *
+                            </label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content text-center">
+                                    <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">Drag & drop your image here</h5>
+                                    <p class="text-muted">or click to browse</p>
+                                    <button type="button" class="btn btn-outline-primary">Choose File</button>
+                                </div>
+                                <input type="file" id="image" name="image" accept="image/*" required hidden>
+                            </div>
+                            <div class="form-text">Supported formats: PNG, JPG, JPEG, GIF. Max size: 10MB</div>
+                            <div class="invalid-feedback">Please select an image file.</div>
+                            
+                            <!-- Image Preview -->
+                            <div id="imagePreview" class="mt-3" style="display: none;">
+                                <img id="previewImg" class="img-fluid rounded" style="max-height: 300px;">
+                                <button type="button" class="btn btn-sm btn-outline-danger mt-2" onclick="removeImage()">
+                                    <i class="fas fa-times me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information -->
+                        <div class="row">
+                            <div class="col-md-8 mb-4">
+                                <label for="title" class="form-label">
+                                    <i class="fas fa-heading me-2"></i>Artwork Title *
+                                </label>
+                                <input type="text" class="form-control" id="title" name="title" 
+                                       placeholder="Enter a compelling title for your artwork" required>
+                                <div class="invalid-feedback">Please provide a title for your artwork.</div>
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <label for="price" class="form-label">
+                                    <i class="fas fa-dollar-sign me-2"></i>Price (USD) *
+                                </label>
+                                <input type="number" class="form-control" id="price" name="price" 
+                                       placeholder="0.00" step="0.01" min="0" required>
+                                <div class="invalid-feedback">Please enter a valid price.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="description" class="form-label">
+                                <i class="fas fa-align-left me-2"></i>Description *
+                            </label>
+                            <textarea class="form-control" id="description" name="description" rows="4" 
+                                      placeholder="Describe your artwork, inspiration, technique, or story behind it..." required></textarea>
+                            <div class="form-text">
+                                <span id="charCount">0</span>/500 characters
+                            </div>
+                            <div class="invalid-feedback">Please provide a description for your artwork.</div>
+                        </div>
+
+                        <!-- Additional Details -->
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="category" class="form-label">
+                                    <i class="fas fa-tags me-2"></i>Category
+                                </label>
+                                <select class="form-select" id="category" name="category">
+                                    <option value="">Select a category</option>
+                                    <option value="Abstract">Abstract</option>
+                                    <option value="Landscape">Landscape</option>
+                                    <option value="Portrait">Portrait</option>
+                                    <option value="Still Life">Still Life</option>
+                                    <option value="Digital">Digital Art</option>
+                                    <option value="Photography">Photography</option>
+                                    <option value="Sculpture">Sculpture</option>
+                                    <option value="Mixed Media">Mixed Media</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label for="medium" class="form-label">
+                                    <i class="fas fa-brush me-2"></i>Medium
+                                </label>
+                                <input type="text" class="form-control" id="medium" name="medium" 
+                                       placeholder="e.g., Oil on Canvas, Watercolor, Digital">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="dimensions" class="form-label">
+                                    <i class="fas fa-ruler-combined me-2"></i>Dimensions
+                                </label>
+                                <input type="text" class="form-control" id="dimensions" name="dimensions" 
+                                       placeholder="e.g., 24x36 inches, 60x90 cm">
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label for="year_created" class="form-label">
+                                    <i class="fas fa-calendar me-2"></i>Year Created
+                                </label>
+                                <input type="number" class="form-control" id="year_created" name="year_created" 
+                                       placeholder="2024" min="1900" max="2024">
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="d-flex gap-3 justify-content-end">
+                            <a href="/dashboard" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload me-2"></i>Upload Artwork
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.upload-area {
+    border: 2px dashed #dee2e6;
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(248, 249, 250, 0.5);
+}
+
+.upload-area:hover {
+    border-color: var(--primary-color);
+    background: rgba(44, 62, 80, 0.05);
+}
+
+.upload-area.dragover {
+    border-color: var(--primary-color);
+    background: rgba(44, 62, 80, 0.1);
+    transform: scale(1.02);
+}
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#charCount {
+    font-weight: 600;
+}
+
+.form-text {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+</style>
+
+<script>
+// File upload handling
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('image');
+const imagePreview = document.getElementById('imagePreview');
+const previewImg = document.getElementById('previewImg');
+
+// Click to upload
+uploadArea.addEventListener('click', () => fileInput.click());
+
+// Drag and drop
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+});
+
+uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('dragover');
+});
+
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        fileInput.files = files;
+        handleFileSelect(files[0]);
+    }
+});
+
+// File input change
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) {
+        handleFileSelect(e.target.files[0]);
+    }
+});
+
+function handleFileSelect(file) {
+    // Validate file type
+    const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif'];
+    if (!allowedTypes.includes(file.type)) {
+        alert('Please select a valid image file (PNG, JPG, JPEG, GIF)');
+        return;
+    }
+
+    // Validate file size (10MB)
+    if (file.size > 10 * 1024 * 1024) {
+        alert('File size must be less than 10MB');
+        return;
+    }
+
+    // Show preview
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        previewImg.src = e.target.result;
+        imagePreview.style.display = 'block';
+        uploadArea.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+}
+
+function removeImage() {
+    fileInput.value = '';
+    imagePreview.style.display = 'none';
+    uploadArea.style.display = 'block';
+}
+
+// Character counter for description
+const descriptionTextarea = document.getElementById('description');
+const charCount = document.getElementById('charCount');
+
+descriptionTextarea.addEventListener('input', function() {
+    const count = this.value.length;
+    charCount.textContent = count;
+    
+    if (count > 500) {
+        charCount.style.color = '#dc3545';
+        this.value = this.value.substring(0, 500);
+        charCount.textContent = '500';
+    } else {
+        charCount.style.color = '#6c757d';
+    }
+});
+
+// Form validation
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        var forms = document.getElementsByClassName('needs-validation');
+        var validation = Array.prototype.filter.call(forms, function(form) {
+            form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+
+// Set current year as default
+document.getElementById('year_created').value = new Date().getFullYear();
+</script>
+{% endblock %}
+

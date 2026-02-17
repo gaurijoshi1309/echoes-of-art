@@ -1,0 +1,529 @@
+{% extends "base.html" %}
+{% block title %}Echoes Of Art | Discover Amazing Artworks{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative overflow-hidden">
+    <div class="hero-bg"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6 fade-in-up">
+                <h1 class="display-2 font-display gradient-text mb-4">
+                    Echoes Of Art
+                </h1>
+                <p class="lead mb-4 text-muted">
+                    Discover extraordinary artworks from talented artists around the world. 
+                    Where creativity meets passion, and every piece tells a unique story.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="/gallery" class="btn btn-primary btn-lg">
+                        <i class="fas fa-images me-2"></i>Explore Gallery
+                    </a>
+                    <a href="/signup" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Join as Artist
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center fade-in-up">
+                <div class="hero-image-container">
+                    <div class="floating-card">
+                        <img src="/static/images/pexels-julioneryy-1839919.jpg" 
+                             class="img-fluid rounded-4 shadow-lg" alt="Featured Artwork">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <a href="#about" class="text-decoration-none">
+            <i class="fas fa-chevron-down fa-2x gradient-text"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Featured Artworks Carousel -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="text-center mb-5 fade-in-up">
+            <h2 class="font-display gradient-text display-5 mb-3">Featured Artworks</h2>
+            <p class="lead text-muted">Handpicked masterpieces from our talented artists</p>
+        </div>
+        
+        <div id="featuredCarousel" class="carousel slide fade-in-up" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card featured-card h-100">
+                                <div class="image-hover-zoom">
+                                    <img src="/static/images/pexels-julioneryy-1839919.jpg" 
+                                         class="card-img-top" alt="Abstract Dreams">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title font-display">Abstract Dreams</h5>
+                                    <p class="text-muted">by Jane Smith</p>
+                                    <div class="price-tag">$2,000</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card featured-card h-100">
+                                <div class="image-hover-zoom">
+                                    <img src="/static/images/pexels-riciardus-69903.jpg" 
+                                         class="card-img-top" alt="Sunset Bliss">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title font-display">Sunset Bliss</h5>
+                                    <p class="text-muted">by John Doe</p>
+                                    <div class="price-tag">$1,200</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card featured-card h-100">
+                                <div class="image-hover-zoom">
+                                    <img src="/static/images/pexels-unalaurencic-20967.jpg" 
+                                         class="card-img-top" alt="Digital Harmony">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title font-display">Digital Harmony</h5>
+                                    <p class="text-muted">by Maria Garcia</p>
+                                    <div class="price-tag">$800</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+                <div class="carousel-control-icon">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+                <div class="carousel-control-icon">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section-padding" id="about">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 fade-in-up">
+                <h2 class="font-display gradient-text display-5 mb-4">About Echoes of Art</h2>
+                <p class="lead mb-4">
+                    At Echoes of Art, we believe that art is more than just an aesthetic experience; 
+                    it's a journey that speaks to the soul.
+                </p>
+                <p class="mb-4">
+                    Our platform showcases a diverse collection of contemporary art from both emerging 
+                    and established artists, with works that reflect the vibrancy, emotion, and creativity 
+                    of modern expression. From paintings to digital art, every piece tells a unique story.
+                </p>
+                <div class="row g-4 mb-4">
+                    <div class="col-6">
+                        <div class="stat-item text-center">
+                            <h3 class="gradient-text font-display">500+</h3>
+                            <p class="text-muted">Artworks</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-item text-center">
+                            <h3 class="gradient-text font-display">100+</h3>
+                            <p class="text-muted">Artists</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="/gallery" class="btn btn-primary">
+                    <i class="fas fa-arrow-right me-2"></i>Explore Our Collection
+                </a>
+            </div>
+            <div class="col-lg-6 fade-in-up">
+                <div class="about-image-grid">
+                    <div class="grid-item grid-item-1">
+                        <img src="/static/images/Historic/ca9f6b866d33665ecdb4e421e47151ba.jpg" 
+                             class="img-fluid rounded-4" alt="Historical Art">
+                    </div>
+                    <div class="grid-item grid-item-2">
+                        <img src="/static/images/Mandala Paintings/1626601144757_Peacock_Mandala_Art_-_Spread_beauty_all_around__14215.jpg" 
+                             class="img-fluid rounded-4" alt="Mandala Art">
+                    </div>
+                    <div class="grid-item grid-item-3">
+                        <img src="/static/images/Nature/premium_photo-1697916960017-9f2fd00f8c56.avif" 
+                             class="img-fluid rounded-4" alt="Nature Art">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center fade-in-up">
+                <h2 class="font-display gradient-text display-5 mb-4">Our Mission</h2>
+                <p class="lead mb-5">
+                    Echoes of Art aims to make art accessible to all. We strive to bridge the gap 
+                    between artists and art lovers by offering a space where they can connect, 
+                    learn, and appreciate the power of visual art.
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4 fade-in-up">
+                <div class="mission-card text-center h-100">
+                    <div class="mission-icon mb-4">
+                        <i class="fas fa-palette fa-3x gradient-text"></i>
+                    </div>
+                    <h4 class="font-display mb-3">Discover</h4>
+                    <p class="text-muted">
+                        Explore a curated collection of artworks from talented artists worldwide, 
+                        each piece carefully selected for its unique story and artistic merit.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 fade-in-up">
+                <div class="mission-card text-center h-100">
+                    <div class="mission-icon mb-4">
+                        <i class="fas fa-users fa-3x gradient-text"></i>
+                    </div>
+                    <h4 class="font-display mb-3">Connect</h4>
+                    <p class="text-muted">
+                        Build meaningful connections between artists and collectors, fostering 
+                        a community that celebrates creativity and artistic expression.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 fade-in-up">
+                <div class="mission-card text-center h-100">
+                    <div class="mission-icon mb-4">
+                        <i class="fas fa-heart fa-3x gradient-text"></i>
+                    </div>
+                    <h4 class="font-display mb-3">Collect</h4>
+                    <p class="text-muted">
+                        Own a piece of artistic history. Every artwork comes with authenticity 
+                        and the story behind its creation, making each purchase meaningful.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="section-padding" id="art">
+    <div class="container">
+        <div class="text-center mb-5 fade-in-up">
+            <h2 class="font-display gradient-text display-5 mb-3">Art Categories</h2>
+            <p class="lead text-muted">Explore different styles and mediums</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4 fade-in-up">
+                <a href="/gallery?category=Abstract" class="text-decoration-none">
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="/static/images/Historic/ca9f6b866d33665ecdb4e421e47151ba.jpg" 
+                                 class="img-fluid" alt="Abstract Art">
+                            <div class="category-overlay">
+                                <h4 class="text-white font-display">Abstract</h4>
+                                <p class="text-white-50">Explore non-representational art</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 fade-in-up">
+                <a href="/gallery?category=Landscape" class="text-decoration-none">
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="/static/images/Mandala Paintings/1626601144757_Peacock_Mandala_Art_-_Spread_beauty_all_around__14215.jpg" 
+                                 class="img-fluid" alt="Mandala Art">
+                            <div class="category-overlay">
+                                <h4 class="text-white font-display">Mandala</h4>
+                                <p class="text-white-50">Sacred geometry and patterns</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 fade-in-up">
+                <a href="/gallery?category=Nature" class="text-decoration-none">
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="/static/images/Nature/premium_photo-1697916960017-9f2fd00f8c56.avif" 
+                                 class="img-fluid" alt="Nature Art">
+                            <div class="category-overlay">
+                                <h4 class="text-white font-display">Nature</h4>
+                                <p class="text-white-50">Beauty of the natural world</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5 fade-in-up">
+            <a href="/gallery" class="btn btn-primary btn-lg">
+                <i class="fas fa-th me-2"></i>View All Categories
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-padding bg-gradient-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 fade-in-up">
+                <h2 class="font-display display-5 mb-3">Ready to Share Your Art?</h2>
+                <p class="lead mb-0">
+                    Join our community of artists and showcase your creativity to art lovers worldwide.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end fade-in-up">
+                <a href="/signup" class="btn btn-light btn-lg">
+                    <i class="fas fa-rocket me-2"></i>Get Started Today
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23667eea" stop-opacity="0.1"/><stop offset="100%" stop-color="%23764ba2" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="400" cy="700" r="120" fill="url(%23a)"/></svg>') no-repeat center center;
+    background-size: cover;
+    opacity: 0.5;
+}
+
+.hero-image-container {
+    position: relative;
+}
+
+.floating-card {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* Featured Cards */
+.featured-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+}
+
+.featured-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.featured-card .card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Carousel Controls */
+.carousel-control-icon {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+}
+
+.carousel-control-icon:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+/* About Image Grid */
+.about-image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 20px;
+    position: relative;
+}
+
+.grid-item {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+.grid-item-1 {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.grid-item-2 {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+
+.grid-item-3 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+/* Mission Cards */
+.mission-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.mission-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Category Cards */
+.category-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    height: 300px;
+    transition: all 0.3s ease;
+}
+
+.category-image {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.category-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.category-card:hover .category-overlay {
+    opacity: 1;
+}
+
+.category-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Background Gradients */
+.bg-gradient-primary {
+    background: var(--gradient-primary) !important;
+}
+
+/* Stat Items */
+.stat-item {
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+    
+    .display-2 {
+        font-size: 2.5rem;
+    }
+    
+    .about-image-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 200px);
+    }
+    
+    .grid-item-2 {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    
+    .grid-item-3 {
+        grid-row: 3;
+    }
+}
+</style>
+{% endblock %}

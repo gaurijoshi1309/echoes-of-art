@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Server Error | Echoes Of Art{% endblock %}
+
+{% block content %}
+<div class="section-padding">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center fade-in-up">
+            <div class="error-container">
+                <div class="mb-4">
+                    <i class="fas fa-exclamation-triangle fa-5x text-warning"></i>
+                </div>
+                <h1 class="display-1 font-display gradient-text mb-3">500</h1>
+                <h2 class="font-display mb-4">Something Went Wrong</h2>
+                <p class="lead text-muted mb-5">
+                    Our servers are having a creative block right now. 
+                    Please try again in a moment while we fix things up!
+                </p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="/" class="btn btn-primary">
+                        <i class="fas fa-home me-2"></i>Go Home
+                    </a>
+                    <button onclick="window.location.reload()" class="btn btn-outline-primary">
+                        <i class="fas fa-redo me-2"></i>Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.error-container {
+    padding: 60px 0;
+}
+
+.display-1 {
+    font-size: 8rem;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .display-1 {
+        font-size: 5rem;
+    }
+}
+</style>
+{% endblock %}

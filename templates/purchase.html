@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block title %}Purchase Artwork | Echoes Of Art{% endblock %}
+
+{% block content %}
+<div class="section-padding">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card glass-effect border-0 shadow-lg fade-in-up">
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <div class="mb-3">
+                            <i class="fas fa-shopping-cart fa-3x gradient-text"></i>
+                        </div>
+                        <h2 class="font-display gradient-text mb-2">Complete Your Purchase</h2>
+                        <p class="text-muted">You're about to own a beautiful piece of art!</p>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="order-summary mb-5">
+                        <h4 class="font-display mb-3">
+                            <i class="fas fa-receipt me-2"></i>Order Summary
+                        </h4>
+                        <div class="summary-card p-4 rounded-4 bg-light">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h5 class="font-display mb-1">{{ art_title }}</h5>
+                                    <p class="text-muted mb-0">Original Artwork</p>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <div class="price-display">
+                                        <span class="h3 gradient-text font-display">${{ "%.2f"|format(art_price|float) }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-3">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <strong>Total Amount</strong>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <strong class="h4 gradient-text">${{ "%.2f"|format(art_price|float) }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Purchase Form -->
+                    <form action="{{ url_for('purchase_info') }}" method="POST" class="needs-validation" novalidate>
+                        <input type="hidden" name="art_id" value="{{ art_id }}">
+                        <input type="hidden" name="art_title" value="{{ art_title }}">
+                        <input type="hidden" name="art_price" value="{{ art_price }}">
+
+                        <h4 class="font-display mb-4">
+                            <i class="fas fa-user me-2"></i>Buyer Information
+                        </h4>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="buyer_name" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Full Name *
+                                </label>
+                                <input type="text" class="form-control" id="buyer_name" name="buyer_name" 
+                                       placeholder="Enter your full name" required>
+                                <div class="invalid-feedback">
+                                    Please provide your full name.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label for="buyer_email" class="form-label">
+                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                </label>
+                                <input type="email" class="form-control" id="buyer_email" name="buyer_email" 
+                                       placeholder="your.email@example.com">
+                                <div class="form-text">Optional - for order updates and receipt</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="buyer_phone" class="form-label">
+                                <i class="fas fa-phone me-2"></i>Phone Number *
+                            </label>
+                            <input type="tel" class="form-control" id="buyer_phone" name="buyer_phone" 
+                                   placeholder="+1 (555) 123-4567" required>
+                            <div class="form-text">Required for delivery coordination</div>
+                            <div class="invalid-feedback">
+                                Please provide your phone number.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="buyer_address" class="form-label">
+                                <i class="fas fa-map-marker-alt me-2"></i>Delivery Address *
+                            </label>
+                            <textarea class="form-control" id="buyer_address" name="buyer_address" rows="3" 
+                                      placeholder="Enter your complete delivery address including city, state, and postal code" required></textarea>
+                            <div class="invalid-feedback">
+                                Please provide your delivery address.
+                            </div>
+                        </div>
+
+                        <!-- Payment Information Notice -->
+                        <div class="payment-notice mb-4">
+                            <div class="alert alert-info">
+                                <h5 class="alert-heading">
+                                    <i class="fas fa-info-circle me-2"></i>Payment Information
+                                </h5>
+                                <p class="mb-0">
+                                    After submitting this form, you will be contacted by the artist to arrange payment 
+                                    and delivery details. We support various payment methods including bank transfer, 
+                                    PayPal, and cash on delivery.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" class="text-decoration-none">Terms of Sale</a> 
+                                    and understand that this artwork is an original piece
+                                </label>
+                                <div class="invalid-feedback">
+                                    You must agree to the terms of sale.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-3 justify-content-between">
+                            <a href="/gallery" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Gallery
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-credit-card me-2"></i>Submit Purchase Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Security Notice -->
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="security-notice text-center fade-in-up">
+                <div class="d-flex justify-content-center align-items-center gap-3 text-muted">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Your information is secure and will only be shared with the artist</span>
+                    <i class="fas fa-lock"></i>
+                    <span>SSL Encrypted</span>
+                    <i class="fas fa-user-shield"></i>
+                    <span>Privacy Protected</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.glass-effect {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.order-summary {
+    border-left: 4px solid var(--primary-color);
+    padding-left: 20px;
+}
+
+.summary-card {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.price-display {
+    text-align: right;
+}
+
+.payment-notice .alert {
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    border-left: 4px solid #17a2b8;
+}
+
+.security-notice {
+    padding: 20px;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 15px;
+    font-size: 0.9rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    .price-display {
+        text-align: left;
+        margin-top: 10px;
+    }
+    
+    .security-notice .d-flex {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+}
+</style>
+
+<script>
+// Form validation
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        var forms = document.getElementsByClassName('needs-validation');
+        var validation = Array.prototype.filter.call(forms, function(form) {
+            form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+
+// Phone number formatting
+document.getElementById('buyer_phone').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length >= 6) {
+        value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+    } else if (value.length >= 3) {
+        value = value.replace(/(\d{3})(\d{0,3})/, '($1) $2');
+    }
+    e.target.value = value;
+});
+
+// Auto-resize textarea
+document.getElementById('buyer_address').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = this.scrollHeight + 'px';
+});
+</script>
+{% endblock %}
